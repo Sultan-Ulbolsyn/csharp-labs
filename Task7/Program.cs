@@ -30,6 +30,46 @@ class Program
         return value;
     }
 
+    static void BubbleSort(Student[] a)
+    {
+        for (int i = 0; i < a.Length - 1; i++)
+        {
+            for (int j = 0; j < a.Length - 1 - i; j++)
+            {
+                if (string.CompareOrdinal(a[j].Group, a[j + 1].Group) > 0)
+                {
+                    Student temp = a[j];      
+                    a[j] = a[j + 1];
+                    a[j + 1] = temp;
+                }
+            }
+        }
+    }
+
+    static void SearchHighAverage(Student[] a)
+    {
+        bool found = false;
+        Console.WriteLine();
+        Console.WriteLine("Орта баллы 4,0-ден жоғары студенттер:");
+
+        for (int i = 0; i < a.Length; i++)
+        {
+            int sum = 0;
+            for (int j = 0; j < a[i].Grades.Length; j++)
+                sum += a[i].Grades[j];
+
+            double avg = sum / 5.0;   
+
+            if (avg > 4.0)
+            {
+                Console.WriteLine($"{a[i].FullName}, {a[i].Group}, орта балл: {avg:F2}");
+                found = true;
+            }
+        }
+
+        if (!found)
+            Console.WriteLine("табылмады");
+    }
     static void PrintTable(Student[] students)
     {
         Console.WriteLine();
@@ -54,6 +94,7 @@ class Program
 
             if (i == 0)
             {
+                
                 students[i].FullName = "Сұлтан Ұлболсын";
                 students[i].Group = "ИСк-25-3а";
                 Console.WriteLine("Аты-жөні: " + students[i].FullName);
@@ -62,9 +103,9 @@ class Program
             else
             {
                 Console.Write("Аты-жөні: ");
-                students[i].FullName = Console.ReadLine();
+                students[i].FullName = Console.ReadLine() ?? "";
                 Console.Write("Топ: ");
-                students[i].Group = Console.ReadLine();
+                students[i].Group = Console.ReadLine() ?? "";
             }
 
             students[i].Grades = new int[5];
@@ -72,6 +113,16 @@ class Program
                 students[i].Grades[j] = ReadGrade($"{j + 1}-баға: ");
         }
 
+        Console.WriteLine();
+        Console.WriteLine("Енгізілген жазбалар:");
         PrintTable(students);
+
+        BubbleSort(students);
+
+        Console.WriteLine();
+        Console.WriteLine("Топ бойынша сұрыпталған кесте:");
+        PrintTable(students);
+
+        SearchHighAverage(students);
     }
 }
