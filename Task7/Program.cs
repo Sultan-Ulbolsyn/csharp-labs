@@ -46,6 +46,30 @@ class Program
         }
     }
 
+    static void SearchHighAverage(Student[] a)
+    {
+        bool found = false;
+        Console.WriteLine();
+        Console.WriteLine("Орта баллы 4,0-ден жоғары студенттер:");
+
+        for (int i = 0; i < a.Length; i++)
+        {
+            int sum = 0;
+            for (int j = 0; j < a[i].Grades.Length; j++)
+                sum += a[i].Grades[j];
+
+            double avg = sum / 5.0;   
+
+            if (avg > 4.0)
+            {
+                Console.WriteLine($"{a[i].FullName}, {a[i].Group}, орта балл: {avg:F2}");
+                found = true;
+            }
+        }
+
+        if (!found)
+            Console.WriteLine("табылмады");
+    }
     static void PrintTable(Student[] students)
     {
         Console.WriteLine();
@@ -98,5 +122,7 @@ class Program
         Console.WriteLine();
         Console.WriteLine("Топ бойынша сұрыпталған кесте:");
         PrintTable(students);
+
+        SearchHighAverage(students);
     }
 }
