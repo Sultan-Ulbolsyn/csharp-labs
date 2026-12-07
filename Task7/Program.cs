@@ -30,6 +30,22 @@ class Program
         return value;
     }
 
+    static void BubbleSort(Student[] a)
+    {
+        for (int i = 0; i < a.Length - 1; i++)
+        {
+            for (int j = 0; j < a.Length - 1 - i; j++)
+            {
+                if (string.CompareOrdinal(a[j].Group, a[j + 1].Group) > 0)
+                {
+                    Student temp = a[j];      
+                    a[j] = a[j + 1];
+                    a[j + 1] = temp;
+                }
+            }
+        }
+    }
+
     static void PrintTable(Student[] students)
     {
         Console.WriteLine();
@@ -54,6 +70,7 @@ class Program
 
             if (i == 0)
             {
+                
                 students[i].FullName = "Сұлтан Ұлболсын";
                 students[i].Group = "ИСк-25-3а";
                 Console.WriteLine("Аты-жөні: " + students[i].FullName);
@@ -62,9 +79,9 @@ class Program
             else
             {
                 Console.Write("Аты-жөні: ");
-                students[i].FullName = Console.ReadLine();
+                students[i].FullName = Console.ReadLine() ?? "";
                 Console.Write("Топ: ");
-                students[i].Group = Console.ReadLine();
+                students[i].Group = Console.ReadLine() ?? "";
             }
 
             students[i].Grades = new int[5];
@@ -72,6 +89,14 @@ class Program
                 students[i].Grades[j] = ReadGrade($"{j + 1}-баға: ");
         }
 
+        Console.WriteLine();
+        Console.WriteLine("Енгізілген жазбалар:");
+        PrintTable(students);
+
+        BubbleSort(students);
+
+        Console.WriteLine();
+        Console.WriteLine("Топ бойынша сұрыпталған кесте:");
         PrintTable(students);
     }
 }
